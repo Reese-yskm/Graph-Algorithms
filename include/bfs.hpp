@@ -57,9 +57,8 @@ public:
      * @param source Starting vertex in 1..n.
      * @return An independent BFSResult for the reachable component.
      * @throws std::out_of_range If source is invalid, including an empty graph.
-     * @note Supports directed graphs, parallel edges and self-loops. Does not
-     *       modify the graph; callers must not modify it during the run.
-     *       Path ties follow adjacency insertion order.
+     * Supports directed graphs, parallel edges and self-loops.
+     * Path ties follow adjacency insertion order.
      * Time: O(n + m). Space: O(n), including the result.
      */
     static BFSResult run(const Graph &graph, int source)

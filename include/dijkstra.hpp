@@ -20,7 +20,6 @@ public:
      * @throws std::out_of_range If source is invalid, including an empty graph.
      * @throws std::invalid_argument If any edge has negative weight, even if unreachable.
      * @throws std::overflow_error If any examined distance sum exceeds long long.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Time: O(n + m*log(m + 1)). Space: O(n + m), including the heap and result.
      */
     static ShortestPathResult run(const Graph &graph, int source)

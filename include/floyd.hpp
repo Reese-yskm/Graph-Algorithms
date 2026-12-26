@@ -16,7 +16,6 @@ public:
      * Empty graphs return matrices with only the unused index 0.
      * @throws std::overflow_error If any examined distance sum exceeds long long,
      *         including computations involving negative cycles.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Time: O(n^3 + m). Space: O(n^2), including the result.
      */
     static AllPairsShortestPathResult run(const Graph &graph)

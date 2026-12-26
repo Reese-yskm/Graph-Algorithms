@@ -23,7 +23,6 @@ public:
      * exact is true only when all components take an exact branch.
      * Supports parallel edges and empty graphs; weights are ignored.
      * @throws std::invalid_argument If directed or containing a self-loop.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Time: O(n+m + sum_B((n_i+m_i)*sqrt(n_i+1))
      *             + sum_G((n_i+m_i)*log(n_i+m_i+1))).
      * B/G denote bipartite/nonbipartite components.
@@ -148,7 +147,6 @@ public:
      * Isolated vertices need not be selected. Results retain original vertex ids.
      * Supports parallel edges and empty graphs; weights are ignored.
      * @throws std::invalid_argument If directed or containing a self-loop.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Time: O(n+m + sum_B((n_i+m_i)*sqrt(n_i+1))), over bipartite components B.
      * Space: O(n+m), including the result.
      */
@@ -211,7 +209,6 @@ public:
      * Factor: H(Delta+1), where Delta counts distinct neighbors. Edgeless graphs
      * are solved exactly, including n == 0.
      * @throws std::invalid_argument If directed or containing a self-loop.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Time: O((n+m)*log(n+m+1)). Space: O(n+m), including the result.
      */
     static VertexSetResult run(const Graph &graph)

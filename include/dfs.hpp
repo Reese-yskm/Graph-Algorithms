@@ -57,8 +57,7 @@ public:
      * @param source Starting vertex in 1..n.
      * @return An independent DFSResult matching recursive DFS in adjacency order.
      * @throws std::out_of_range If source is invalid, including an empty graph.
-     * @note Supports directed graphs, parallel edges and self-loops. Does not
-     *       modify the graph; callers must not modify it during the run.
+     * Supports directed graphs, parallel edges and self-loops.
      * Time: O(n + m). Space: O(n), including the result.
      */
     static DFSResult run(const Graph &graph, int source)

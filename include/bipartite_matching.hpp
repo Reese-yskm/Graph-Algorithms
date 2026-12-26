@@ -26,9 +26,7 @@ public:
      * @return Matching size, partners and edge ids in the original numbering.
      *         Edgeless graphs, including n == 0, have matching size 0.
      * @throws std::invalid_argument If directed or not bipartite, including self-loops.
-     * @note Parallel edges are supported; weights are ignored. Does not modify
-     *       the graph; callers must not modify it during the run. Maximizes edge
-     *       count, not weight. Later graph changes do not update the result.
+     * Supports parallel edges and maximizes edge count, ignoring weights.
      * Time: O((n + m) * sqrt(n + 1)). Space: O(n), including the result.
      */
     static BipartiteMatchingResult run(const Graph &graph)

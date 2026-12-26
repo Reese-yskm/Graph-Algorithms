@@ -22,7 +22,6 @@ public:
      * disconnected and empty graphs; weights are ignored. Results use original ids.
      * @throws std::invalid_argument If directed or not bipartite, including self-loops.
      * @throws std::length_error If auxiliary vertex or edge ids cannot fit in int.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Time: O(n + m*sqrt(m/Delta+1)*log(Delta+1)) for Delta > 0, O(n) otherwise.
      * Space: O(n+m), including the result. Recursion depth is O(log(Delta+1)).
      */

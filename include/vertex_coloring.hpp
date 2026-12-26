@@ -24,8 +24,7 @@ public:
      * bipartite; false does not mean the returned coloring is nonoptimal.
      * Supports parallel edges and empty graphs; weights are ignored.
      * @throws std::invalid_argument If directed or containing a self-loop.
-     * @note Does not modify the graph; callers must not modify it during the run.
-     * Results own their data. Colors are contiguous starting at 1.
+     * Colors are contiguous starting at 1.
      * Time: O(n + m*log(n+m+2)). Space: O(n+m), including the result.
      */
     static VertexColoringResult run(const Graph &graph)

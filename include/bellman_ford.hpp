@@ -20,7 +20,6 @@ public:
      * @throws std::out_of_range If source is invalid, including an empty graph.
      * @throws std::overflow_error If any examined distance sum exceeds long long,
      *         including during negative-cycle detection; no partial result is returned.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Time: O(n + n*m). Space: O(n), including the result.
      */
     static ShortestPathResult run(const Graph &graph, int source)

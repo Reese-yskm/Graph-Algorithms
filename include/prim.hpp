@@ -20,7 +20,6 @@ public:
      * self-loops. For n == 0, returns weight 0, components 0 and no edges.
      * @throws std::invalid_argument If the graph is directed.
      * @throws std::overflow_error If an intermediate selected-weight sum exceeds long long.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Time: O(n + m*log(m + 1)). Space: O(n + m), including the heap and result.
      */
     static SpanningTreeResult run(const Graph &graph)

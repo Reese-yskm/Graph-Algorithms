@@ -36,7 +36,6 @@ public:
      * @throws std::domain_error If edges lie in different connected components.
      * @throws std::overflow_error If a cost or intermediate matching/path value overflows.
      * @throws std::length_error If the augmented graph or blossom indices exceed int range.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Let k be the odd-vertex count and L the output edge count.
      * Time: O((k+1)*(n + m*log(m+1)) + k^3 + L*log(L+1)).
      * Space: O(n + m + k^2 + L), including the result.

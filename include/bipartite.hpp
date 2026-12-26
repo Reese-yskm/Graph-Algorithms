@@ -16,7 +16,6 @@ public:
      * Checks all components. Empty graphs are bipartite; self-loops are not.
      * Parallel edges are supported and weights are ignored.
      * @throws std::invalid_argument If the graph is directed.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Time: O(n + m). Space: O(n).
      */
     static bool run(const Graph &graph)

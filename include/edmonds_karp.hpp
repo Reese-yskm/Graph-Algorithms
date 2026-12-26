@@ -23,8 +23,7 @@ public:
      * @throws std::invalid_argument If source equals sink.
      * @throws std::length_error If residual edge ids cannot fit in int.
      * @throws std::overflow_error If the maximum flow exceeds long long range.
-     * @note Does not modify the network; callers must not modify it during the run.
-     *       All residual capacities are local to this invocation.
+     * Residual capacities are local to each call.
      * Time: O(n*m^2 + n + m). Space: O(n + m), including the result.
      */
     static MaxFlowResult run(const FlowNetwork &network, int source, int sink)

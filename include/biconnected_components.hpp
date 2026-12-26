@@ -20,7 +20,6 @@ public:
      * blocks. Self-loops are ignored; isolated or loop-only vertices form
      * singleton blocks. An empty graph returns no blocks. Weights are ignored.
      * @throws std::invalid_argument If the graph is directed.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Time and space: O(n + m), including the result.
      */
     static std::vector<std::vector<int>> run(const Graph &graph)

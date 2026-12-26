@@ -20,7 +20,6 @@ public:
      * Parallel edges are merged and loops ignored; weights are ignored.
      * Returns true for an empty graph. Does not return an embedding or drawing.
      * @throws std::invalid_argument If the graph is directed.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * This implementation rebuilds fragments and admissible faces after each ear.
      * Conservative time: O(n + m*log(m+1) + sum_i(m_i^3*log(n_i+1))),
      * where n_i,m_i describe the simple biconnected blocks. Space: O(n+m).

@@ -24,8 +24,7 @@ public:
      * Other inputs must be simple graphs and use at most Delta+1 colors; this
      * branch does not guarantee minimum color count. Weights are ignored.
      * @throws std::invalid_argument If directed, containing loops, or nonbipartite with parallel edges.
-     * @note Does not modify the graph; callers must not modify it during the run.
-     *       Results own their data. Empty graphs return no colors.
+     * Empty graphs return no colors.
      * Bipartite inputs use BipartiteEdgeColoring and its complexity bounds.
      * Otherwise time is O(n + m*log(m+1) + n*m*log(Delta+2)); space is O(n+m).
      */

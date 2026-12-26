@@ -1,10 +1,6 @@
 # Graph Algorithms Library
 
-C++17 面向对象图算法库，涵盖《问题求解三》课程中的主要图算法。
-
-- **Header-only**：添加头文件路径即可使用，无第三方依赖。
-- **统一接口**：图结构、算法与结果对象分离，算法不修改输入。
-- **跨平台测试**：提供 Linux Makefile 和 Windows PowerShell 入口。
+C++17 头文件式图算法库，收录《问题求解三》课程中的主要图算法，无第三方依赖。
 
 [快速开始](#快速开始) · [构建与测试](#构建与测试) · [项目结构](#项目结构) · [数据结构](#数据结构) · [算法](#算法) · [接口约定](#接口约定)
 
@@ -29,7 +25,7 @@ int main()
 }
 ```
 
-编译自己的程序时添加 `-std=c++17 -I /path/to/graph-algorithms/include`。
+在仓库根目录编译示例：`g++ -std=c++17 -I include examples/basic_usage.cpp -o basic_usage`。
 更多用法见 [基本示例](examples/basic_usage.cpp) 和 [最大流示例](examples/flow_usage.cpp)。
 
 ## 构建与测试
@@ -127,7 +123,7 @@ graph-algorithms/
 - [Prim](include/prim.hpp)：堆优化最小生成森林。
 - [Kruskal](include/kruskal.hpp)：基于边排序和并查集的最小生成森林。
 - [EulerTrail](include/euler_trail.hpp)：Hierholzer 欧拉迹。
-- [ChinesePostman](include/chinese_postman.hpp)：精确无向最短邮递路线。
+- [ChinesePostman](include/chinese_postman.hpp)：无向最短邮递路线；边权非负，所有含边顶点须在同一连通分量。
 
 ### 匹配与网络流
 
@@ -147,8 +143,8 @@ graph-algorithms/
 
 ### 染色
 
-- [BipartiteEdgeColoring](include/bipartite_edge_coloring.hpp)：精确使用 `Delta` 色。
-- [EdgeColoring](include/edge_coloring.hpp)：二分图精确 `Delta` 色；其他简单图至多 `Delta+1` 色。
+- [BipartiteEdgeColoring](include/bipartite_edge_coloring.hpp)：使用 Δ 色，其中 Δ 为最大度数。
+- [EdgeColoring](include/edge_coloring.hpp)：二分图用 Δ 色；非二分简单图至多用 Δ + 1 色。
 - [VertexColoring](include/vertex_coloring.hpp)：二分分量精确，其他分量最小度剥离后逆序贪心。
 
 ## 接口约定
@@ -156,9 +152,15 @@ graph-algorithms/
 - 顶点编号为 `1..n`，边编号为 `0..m-1`。`Graph(n)` 为无向图，`Graph(n, true)` 为有向图。
 - `add_edge(u, v, weight = 1)` 返回原边编号；权值和容量使用 `long long`。
 - `get_adj(u)` 返回边编号，通过 `next_vertex(u, id)` 取得另一端；无向自环计两次度数。
-- 算法不修改输入，结果独立持有数据并保留原图编号；图后续变化不会更新已有结果。
+- 算法只读输入，调用期间请勿修改输入图或网络。返回结果不随输入变化，顶点和边编号对应原图。
 - 读取带权最短路的 `dist` 前，需确认 `state == ShortestPathState::Finite`；路径通过 `path_to()` 或 `path()` 恢复。
 - 集合结果的 `exact` 表示是否保证最优，`approximation_factor` 表示最坏情况近似比。一般图点染色不保证最优。
 - 输入限制、无解返回方式和异常以各接口注释为准；整数中间运算溢出也会被拒绝。
 
 分发时保留整个 `include/` 目录。全源最短路和带权 Blossom 使用二次空间，使用前应检查对应算法的复杂度。
+
+## 参考资料
+
+- 程龚：《图论与算法》，清华大学出版社。
+- J. Misra、D. Gries：[A Constructive Proof of Vizing's Theorem](https://www.cs.utexas.edu/~misra/psp.dir/vizing.pdf)，一般图边染色。
+- A. Kohnert：[Algorithm of Demoucron, Malgrange, Pertuiset](https://www.mathe2.uni-bayreuth.de/EWS/demoucron.pdf)，平面图判定。

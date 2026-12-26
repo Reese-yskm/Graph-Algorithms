@@ -69,8 +69,7 @@ public:
      * @throws std::length_error If blossom node indices cannot fit in int.
      * @throws std::overflow_error If any transformation, dual calculation or
      *         selected-weight sum exceeds long long; no partial result is returned.
-     * @note Does not modify the graph; callers must not modify it during the run.
-     *       Dense storage and blossom-nesting recursion suit moderate-size graphs.
+     * Dense storage and blossom recursion suit moderate-size graphs.
      * Time: O(n^3 + m). Space: O(n^2), including the result.
      */
     static WeightedMatchingResult run(const Graph &graph)

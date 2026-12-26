@@ -17,7 +17,6 @@ public:
      * @brief Return a maximum matching, selecting HK for bipartite graphs or blossom otherwise.
      * Supports parallel edges, disconnected and empty graphs; weights are ignored.
      * @throws std::invalid_argument If directed or containing a self-loop.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Time: O((n+m)*sqrt(n+1)) if bipartite, O(n^3+n*m) otherwise. Space: O(n+m).
      */
     static EdgeSetResult run(const Graph &graph)
@@ -41,7 +40,6 @@ public:
      * Supports parallel edges and disconnected graphs; weights are ignored.
      * @throws std::invalid_argument If directed or containing a self-loop.
      * @throws std::domain_error If an isolated vertex makes edge cover impossible.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Time: O((n+m)*sqrt(n+1)) if bipartite, O(n^3+n*m) otherwise. Space: O(n+m).
      */
     static EdgeSetResult run(const Graph &graph)
@@ -89,7 +87,6 @@ public:
      * @brief Select edges such that every edge is selected or shares an endpoint with one.
      * Supports parallel edges, isolated vertices and empty graphs; weights are ignored.
      * @throws std::invalid_argument If directed or containing a self-loop.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Time and space: O(n+m), including the result.
      */
     static EdgeSetResult run(const Graph &graph)

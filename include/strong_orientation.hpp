@@ -19,8 +19,6 @@ public:
      * ones, count toward connectivity. A single vertex needs no edges.
      * @throws std::invalid_argument If the input is directed.
      * @throws std::domain_error If n == 0, disconnected, or containing a bridge.
-     * @note Does not modify the input; callers must not modify it during the run.
-     *       The returned graph owns independent storage.
      * Time and space: O(n + m), including the result.
      */
     static Graph run(const Graph &graph)

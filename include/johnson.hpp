@@ -20,7 +20,6 @@ public:
      * @throws std::domain_error If any component contains a negative cycle.
      * @throws std::overflow_error If any examined intermediate value exceeds
      *         long long, including potential calculation, reweighting and restoration.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Time: O(n^2 + n*m*log(m + 2)). Space: O(n^2 + m), including the result.
      */
     static AllPairsShortestPathResult run(const Graph &graph)

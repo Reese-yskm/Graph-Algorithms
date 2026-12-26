@@ -26,8 +26,6 @@ public:
      * Parallel edges are supported; self-loops and weights are ignored.
      * Returns original vertex and edge ids; edgeless graphs have size 0.
      * @throws std::invalid_argument If the graph is directed.
-     * @note Does not modify the graph; callers must not modify it during the run.
-     *       Maximizes edge count, not weight. Results do not track later changes.
      * Time: O(n^3 + n*m), or O(n^3) for simple graphs. Space: O(n).
      */
     static GeneralMatchingResult run(const Graph &graph)

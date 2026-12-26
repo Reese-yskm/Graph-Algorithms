@@ -26,8 +26,6 @@ public:
      * self-loops; weights are ignored. For n == 0, returns no components.
      * @return Vertex lists and their zero-based component indices.
      * @throws std::invalid_argument If the input is undirected.
-     * @note Does not modify the graph; callers must not modify it during the run.
-     *       Results own their data and do not track later graph changes.
      * Time: O(n + m). Space: O(n), including the result.
      */
     static SCCResult run(const Graph &graph)

@@ -18,7 +18,6 @@ public:
      * vertices need not appear. Returns empty if no trail exists or n == 0;
      * returns {1} when n > 0 and m == 0. A nonempty result has m + 1 vertices.
      * @throws std::invalid_argument If the graph is directed.
-     * @note Does not modify the graph; callers must not modify it during the run.
      * Time and space: O(n + m), including the result.
      */
     static std::vector<int> run(const Graph &graph)
